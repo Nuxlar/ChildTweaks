@@ -94,7 +94,9 @@ public class ChildBlink : BaseState
         base.OnExit();
         if (!this.isAuthority)
             return;
-        this.characterBody.transform.LookAt(this.characterBody.master.GetComponent<BaseAI>().currentEnemy.characterBody.transform.position);
+        BaseAI baseAI = (bool)this.characterBody.master ? this.characterBody.master.GetComponent<BaseAI>() : null;
+        if ((bool)baseAI && (bool)baseAI.currentEnemy.characterBody)
+            this.characterBody.transform.LookAt(baseAI.currentEnemy.characterBody.transform.position);
     }
 
     public void TeleportAway()
